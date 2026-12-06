@@ -1,0 +1,7 @@
+tools/_cache/
+source/
+*.tgz
+*.tar.gz
+*.bytecode
+.DS_Store
+Thumbs.db
