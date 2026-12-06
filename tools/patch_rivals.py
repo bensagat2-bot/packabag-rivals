@@ -66,6 +66,39 @@ s = must_replace(
     'loadfile("loader.luau")()',
     "teleport reload")
 
+
+# 5. core asset downloads: limerence.biz/get is dead, do not hang the boot on it
+s = must_replace(
+    s,
+    "            function c.download(d, e)\n"
+    "                if isfile(e) then\n"
+    "                    return true\n"
+    "                end\n"
+    "\n"
+    "                local f = game.HttpGet(game, d)",
+    "            function c.download(d, e)\n"
+    "                if isfile(e) then\n"
+    "                    return true\n"
+    "                end\n"
+    "                if string.find(d, 'limerence.biz', 1, true) then\n"
+    "                    return nil\n"
+    "                end\n"
+    "\n"
+    "                local f = game.HttpGet(game, d)",
+    "asset download skip")
+
+# 6. core asset loader: missing files are skipped instead of erroring on readfile
+s = must_replace(
+    s,
+    "            function m.Load(o, p)\n"
+    "                local q, r = d.load(p or readfile(o), o)",
+    "            function m.Load(o, p)\n"
+    "                if not p and not (isfile and isfile(o)) then\n"
+    "                    return false\n"
+    "                end\n"
+    "                local q, r = d.load(p or readfile(o), o)",
+    "asset load guard")
+
 os.makedirs(DIST, exist_ok=True)
 open(DST, "w", encoding="utf-8", newline="\n").write(s)
 print("wrote", DST, len(s), "bytes; patches applied:", len(changed))

@@ -3296,6 +3296,9 @@ do
                 if isfile(e) then
                     return true
                 end
+                if string.find(d, 'limerence.biz', 1, true) then
+                    return nil
+                end
 
                 local f = game.HttpGet(game, d)
 
@@ -3954,6 +3957,9 @@ do
                 return m
             end
             function m.Load(o, p)
+                if not p and not (isfile and isfile(o)) then
+                    return false
+                end
                 local q, r = d.load(p or readfile(o), o)
 
                 if not r then

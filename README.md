@@ -53,6 +53,8 @@ files to stay in the workspace.
 | 2 | rivals profile gains [109401699316304] = 0 | Pack a Bag place never trips the version prompt |
 | 3 | Teleport GameId gate allows universe 10781141279 | Queue payload survives Pack a Bag joins |
 | 4 | Teleport reload targets loader.luau | Re-binds the vendored packages after a teleport |
+| 5 | Asset downloader skips limerence.biz | Dead host no longer stalls boot on 76 core files |
+| 6 | Asset loader tolerates missing files | Boot continues with fallback fonts and no icons |
 
 ## Vendored libraries
 
